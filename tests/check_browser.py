@@ -51,7 +51,12 @@ def run(browser, url, axe_path):
     def observe(tab):
         tab.on('console', lambda message: problems.append((message.text, message.location, tab.url)) if message.type == 'error' else None)
         tab.on('pageerror', lambda error: problems.append(str(error)))
-        tab.on('requestfailed', lambda request: problems.append(request.url))
+        # Chromium cancela candidatos de srcset al cambiar de ancho o página.
+        tab.on(
+            'requestfailed',
+            lambda request: problems.append(f'{request.failure} {request.url}')
+            if request.failure != 'net::ERR_ABORTED' else None,
+        )
         tab.on('response', lambda response: problems.append(f'{response.status} {response.url}') if response.status >= 400 else None)
 
     observe(page)
