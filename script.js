@@ -84,7 +84,7 @@ if (typeof lightbox.showModal === 'function') {
     picture.querySelector('source').sizes = '(max-width: 54rem) calc(100vw - 2rem), 52rem';
     image.removeAttribute('loading');
     title.textContent = image.alt;
-    original.href = card.querySelector('.gallery-link').href;
+    original.href = card.querySelector('.gallery-zoom').href;
     artwork.replaceChildren(picture);
 
     for (const arrow of arrows) {
@@ -97,7 +97,7 @@ if (typeof lightbox.showModal === 'function') {
   }
 
   for (const card of cards) {
-    const link = card.querySelector('.gallery-link');
+    const link = card.querySelector('.gallery-zoom');
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

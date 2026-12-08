@@ -8,13 +8,15 @@ GitHub Pages sirve archivos estáticos. HTML5 define el contenido, CSS define el
 | --- | --- |
 | [`index.html`](../index.html) | Portada, navegación, contenido institucional, tarjetas de galería y exposición. También contiene los enlaces internos y los metadatos. |
 | [`styles.css`](../styles.css) | Paleta, tipografía, componentes, tamaños de pantalla, foco y movimiento reducido. |
-| [`script.js`](../script.js) | Menú móvil, filtros y visor mediante `dialog`. Sin JavaScript, la navegación y el contenido siguen disponibles y las láminas enlazan sus PNG. |
+| [`script.js`](../script.js) | Menú móvil, filtros y visor mediante `dialog`. Sin JavaScript, la navegación y el contenido siguen disponibles y el control «Ampliar lámina» enlaza cada PNG. |
 | [`assets/`](../assets/) | Imágenes originales y sus variantes ligeras. |
 | [`tests/`](../tests/) | Validación de enlaces y pruebas de navegador desde una subruta equivalente a Pages. |
 | [`docs/`](.) | Guías y decisiones de mantenimiento. |
 | [`.github/workflows/check.yml`](../.github/workflows/check.yml) y [`.nojekyll`](../.nojekyll) | CI del sitio y archivo que indica a Pages que sirva el contenido sin procesarlo con Jekyll. |
 
 Mantén los enlaces de navegación relativos a cada página. Al crear páginas en subcarpetas, revisa las referencias a estilos, scripts y recursos desde esa ubicación y desde la URL que lleva el prefijo `/feria-del-comic/`. La comprobación estática actual está centrada en `index.html`. Si se agregan páginas, amplía la validación a esas rutas.
+
+Las tarjetas de los grupos y la exposición enlazan a una [carpeta pública de historietas](https://drive.google.com/drive/folders/1FUyXyXaRe45DW-03hWCV_Yq970h6uXrg). El CI comprueba los cuatro enlaces y simula la navegación a Drive.
 
 ## Recursos gráficos
 

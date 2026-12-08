@@ -6,6 +6,10 @@
 - Se incorporan una guía y prompts para que el docente solicite, revise y apruebe cambios con la herramienta de IA que elija.
 - Se describe la colaboración en GitHub y el procedimiento para publicar, recuperar una versión o evaluar otra dirección o alojamiento.
 
+## v1.0.1
+
+- Disponible el acceso a la carpeta de historietas en Google Drive desde la exposición y los tres grupos. La ampliación de láminas conserva su propio control.
+
 ## v1.0.0
 
 - Se separan estructura, estilos y lógica y se rediseña la portada con la paleta del sitio original.

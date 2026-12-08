@@ -13,8 +13,8 @@ El proyecto pertenece a la carrera Técnica en Animación Digital y se desarroll
 ## Qué hay y qué falta
 
 - La visita comienza en una portada con acceso al proyecto, el proceso, la galería y los cómics. Se puede abrir el cartel original desde la sección del proyecto.
-- La galería permite filtrar por grupo y ampliar láminas con controles de teclado. Cada lámina tiene un enlace directo al archivo original.
-- La exposición digital está preparada como sección informativa. El material base trae láminas de personajes y el cartel. Las historietas completas y el enlace compartido se pueden incorporar cuando el docente confirme los archivos, su publicación y el acceso.
+- La galería permite filtrar por grupo y ampliar láminas con controles de teclado. El visor también da acceso al PNG original.
+- La exposición digital y las tarjetas de los tres grupos llevan a la carpeta pública de historietas en Google Drive. El cartel y las láminas siguen en el sitio.
 - El repositorio contiene un sitio estático, sin cuentas para visitantes, recepción de respuestas ni base de datos. Una actividad futura que recoja datos requiere acordar antes dónde se guardarán y quién tendrá acceso.
 
 La [guía del docente](GUIA_DOCENTE.md) cubre la incorporación de material. Los [datos técnicos](TECNICA.md) identifican los archivos y las limitaciones de pruebas.
