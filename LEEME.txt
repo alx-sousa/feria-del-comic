@@ -1,0 +1,6 @@
+FERIA DEL CÓMIC — SITIO WEB
+
+Extrae esta carpeta completa y abre index.html en tu navegador. Conserva la carpeta assets junto a index.html.
+
+Las imágenes del logotipo y de los personajes se han preparado en PNG con fondo transparente.
+El enlace al repositorio de Drive sigue pendiente de que se agregue la URL compartida.

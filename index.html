@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Feria del Cómic del CECyTE Tabasco, Plantel 9 Villa Chichicapa. Creatividad, historias y sentido de pertenencia.">
+<title>Feria del Cómic | CECyTE Plantel 9</title>
+<style>
+:root{--ink:#172033;--navy:#101b35;--orange:#f06418;--green:#119447;--cream:#fffaf2;--paper:#fff;--muted:#647084}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:38px solid rgba(240,100,24,.85);border-radius:50%;right:-130px;top:-180px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.brand img{width:72px;height:72px;object-fit:contain;background:transparent;border-radius:0;padding:0}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:.92rem}nav a{text-decoration:none;color:#fff}
+.hero{padding:68px 0 82px;position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}
+.kicker{color:#9be0b3;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:.96;margin:14px 0 20px;letter-spacing:-3px}
+.hero p{font-size:1.15rem;max-width:640px;color:#e7ebf3}
+.slogan{display:inline-block;background:var(--orange);padding:12px 18px;font-weight:800;border-radius:4px;transform:rotate(-1deg);box-shadow:5px 5px 0 #fff;color:white}
+.hero-art{background:transparent;border:0;border-radius:0;padding:0;transform:none;box-shadow:none;display:flex;align-items:center;justify-content:center;min-height:360px}
+.hero-art img{width:100%;height:390px;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.25))}
+section{padding:70px 0}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:8px 0 22px;color:var(--navy)}
+.lead{font-size:1.1rem;max-width:850px;color:#3f4b5d}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid #e7e2d9;border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(20,30,50,.06)}
+.card h3{margin:0 0 8px;color:var(--navy)}.tag{display:inline-block;background:#e9f6ee;color:#126d38;font-weight:800;font-size:.75rem;padding:5px 10px;border-radius:20px}
+.challenge{background:#f0f5ef;border-top:5px solid var(--green);border-bottom:5px solid var(--orange)}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.step{background:#fff;padding:22px;border-radius:12px;border-bottom:5px solid var(--orange)}
+.step b{display:block;color:var(--green);font-size:.8rem;letter-spacing:1px;text-transform:uppercase}.step h3{margin:6px 0}
+.gallery{background:var(--navy);color:#fff}.gallery h2{color:#fff}.gallery .eyebrow{color:#9be0b3}
+.group-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.group{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.group img{width:100%;height:420px;object-fit:contain;background:transparent;padding:8px}
+.group .caption{padding:16px 18px}.group h3{margin:0;color:#fff}.group p{margin:4px 0 0;color:#cbd4e3;font-size:.92rem}
+.impact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:25px}
+.impact{padding:20px;border-left:5px solid var(--green);background:#fff;border-radius:8px}
+.cta{background:var(--orange);color:#fff;text-align:center;padding:58px 0}.cta h2{color:#fff}
+.cta p{max-width:700px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:800}
+.btn.disabled{opacity:.65;cursor:default}
+footer{background:#0b1224;color:#dce2ed;padding:28px 0;text-align:center;font-size:.9rem}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:48px 0}.hero-art img{height:280px}.info-grid,.process,.group-grid{grid-template-columns:1fr}.group img{height:360px}nav{align-items:flex-start}.links{justify-content:flex-end}.impact-grid{grid-template-columns:1fr}}
+@media(max-width:520px){nav{display:block}.links{margin-top:12px;gap:12px;font-size:.82rem}h1{letter-spacing:-1.5px}.hero-art img{height:230px}}
+</style>
+</head>
+<body>
+
+<header id="inicio">
+ <div class="wrap">
+  <nav>
+   <div class="brand"><img src="assets/logo-cecyte.png" alt="Logotipo CECyTE Tabasco, Plantel 9"><span>CECyTE Tabasco · Plantel 9</span></div>
+   <div class="links"><a href="#proyecto">Proyecto</a><a href="#proceso">Proceso</a><a href="#galeria">Galería</a><a href="#comics">Cómics</a></div>
+  </nav>
+  <div class="hero">
+   <div>
+    <div class="kicker">Carrera Técnica en Animación Digital · 3.º C, 3.º D y 3.º E</div>
+    <h1>FERIA DEL CÓMIC</h1>
+    <p><strong>Construye personajes e historias en formato digital.</strong></p>
+    <p>Creatividad, imaginación e historias que fortalecen la participación y el sentido de pertenencia escolar.</p>
+    <div class="slogan">Pertenecer no es solo estar, sino también participar, aportar y construir juntos.</div>
+   </div>
+   <div class="hero-art" aria-label="Personajes creados por los grupos participantes">
+    <img src="assets/personajes-3ro-c.png" alt="Selección de personajes creados por estudiantes">
+   </div>
+  </div>
+ </div>
+</header>
+
+
+<section id="proyecto">
+ <div class="wrap">
+  <div class="eyebrow">Nuestra iniciativa</div>
+  <h2>Una idea creativa con propósito</h2>
+  <p class="lead">Este proyecto corresponde a la categoría <strong>Currículum Laboral de la Carrera: Técnico en Animación Digital</strong> y se desarrolló mediante una estrategia activa de <strong>Aprendizaje Basado en Retos</strong>.</p>
+  <div class="info-grid">
+   <article class="card"><span class="tag">Situación de aprendizaje</span><h3>¿Qué necesidad identificamos?</h3><p>En la comunidad escolar se identificó que algunos estudiantes presentan señales de desafiliación escolar, manifestadas en la baja participación en las actividades académicas y un limitado sentido de pertenencia hacia el plantel.</p></article>
+   <article class="card"><span class="tag">Nuestro reto</span><h3>Crear para conectar</h3><p>Ante esta situación, las y los estudiantes diseñaron un personaje original que habita en un mundo digital y cuya misión es inspirar la integración, la participación y el fortalecimiento de la identidad escolar.</p></article>
+   <article class="card"><span class="tag">Propósito</span><h3>Historias que comunican</h3><p>El proyecto busca promover el bienestar socioemocional, el sentido de pertenencia y la participación activa de las y los estudiantes en la vida escolar.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="challenge" id="proceso">
+ <div class="wrap">
+  <div class="eyebrow">Del concepto al cómic</div>
+  <h2>Nuestro proceso creativo</h2>
+  <p class="lead">El storytelling constituyó la base para el diseño gráfico del personaje, la elaboración del storyboard y la producción de una animación o contenido digital como parte del proyecto transversal.</p>
+  <div class="process">
+   <article class="step"><b>01 · Imaginar</b><h3>Bocetos y personajes</h3><p>Las y los estudiantes dieron forma a personajes originales a partir de sus ideas, imaginación y creatividad.</p></article>
+   <article class="step"><b>02 · Narrar</b><h3>Storytelling y storyboard</h3><p>Construyeron historias, definieron mensajes y organizaron visualmente sus narraciones.</p></article>
+   <article class="step"><b>03 · Diseñar</b><h3>Herramientas digitales</h3><p>Aplicaron diseño gráfico, teoría del color y herramientas como Canva, Prisma 3D e inteligencia artificial para desarrollar sus historietas.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="gallery" id="galeria">
+ <div class="wrap">
+  <div class="eyebrow">Talento estudiantil</div>
+  <h2>Personajes creados por nuestros grupos</h2>
+  <p class="lead" style="color:#dce2ed">Cada personaje representa una idea, una mirada y una historia. Esta galería reúne las propuestas de los grupos participantes.</p>
+  <div class="group-grid">
+   <article class="group"><img src="assets/personajes-3ro-c.png" alt="Personajes del grupo 3.º C"><div class="caption"><h3>3.º C</h3><p>Técnico en Animación Digital</p></div></article>
+   <article class="group"><img src="assets/personajes-3ro-d.png" alt="Personajes del grupo 3.º D"><div class="caption"><h3>3.º D</h3><p>Técnico en Animación Digital</p></div></article>
+   <article class="group"><img src="assets/personajes-3ro-e.png" alt="Personajes del grupo 3.º E"><div class="caption"><h3>3.º E</h3><p>Técnico en Animación Digital</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="impacto">
+ <div class="wrap">
+  <div class="eyebrow">Más que una historieta</div>
+  <h2>Lo que buscamos fortalecer</h2>
+  <p class="lead">El cómic se convierte en una herramienta educativa y social para reconocer habilidades, expresar ideas y emociones e impulsar la lectura de una manera innovadora.</p>
+  <div class="impact-grid">
+   <div class="impact"><h3>Participación e integración</h3><p>Promueve la colaboración, la convivencia y la participación en la comunidad escolar.</p></div>
+   <div class="impact"><h3>Identidad y pertenencia</h3><p>Invita a reconocer que cada estudiante puede aportar y formar parte de la vida del plantel.</p></div>
+   <div class="impact"><h3>Bienestar socioemocional</h3><p>Abre espacios para expresar ideas, emociones, experiencias y mensajes de empatía.</p></div>
+   <div class="impact"><h3>Lectura creativa</h3><p>Utiliza narrativas visuales para acercar a más estudiantes a la lectura y la interpretación de historias.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="comics">
+ <div class="wrap">
+  <div class="eyebrow" style="color:#fff">Explora las historias</div>
+  <h2>¡Conoce nuestros cómics!</h2>
+  <p>En este espacio se incorporará el acceso al repositorio digital de los trabajos para que la comunidad escolar pueda leer y compartir las historietas.</p>
+  <!-- Reemplaza el enlace # con el enlace de Google Classroom o repositorio compartido -->
+  <a class="btn disabled" href="#comics" aria-label="Enlace de Drive pendiente de agregar">Acceso al repositorio de Drive · enlace pendiente</a>
+  <p style="font-size:.85rem;margin-top:14px">Cuando se agregue el enlace, también podrá colocarse aquí el código QR de acceso.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <img src="assets/logo-cecyte.png" alt="Logotipo CECyTE" style="width:76px;height:76px;object-fit:contain;background:transparent">
+  <p><strong>CECyTE Tabasco · Plantel 9 Villa Chichicapa</strong></p>
+  <p>Feria del Cómic · Técnico en Animación Digital</p>
+  <p>Asesor: Mtro. Luis Arturo Pérez Ruiz</p>
+  <p class="small" style="color:#aeb8ca">«Pertenecer no es solo estar, sino también participar, aportar y construir juntos».</p>
+ </div>
+</footer>
+</body>
+</html>
