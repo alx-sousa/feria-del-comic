@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from check_site import DRIVE_URL
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = '/feria-del-comic/'
@@ -49,7 +51,16 @@ def run(browser, url, axe_path):
     problems = []
 
     def observe(tab):
-        tab.on('console', lambda message: problems.append((message.text, message.location, tab.url)) if message.type == 'error' else None)
+        def record_console(message):
+            if message.type != 'error':
+                return
+            # Al abrir un PNG suelto, Chromium busca un favicon en el host.
+            if (urlsplit(tab.url).path.endswith('.png')
+                    and urlsplit(message.location['url']).path == '/favicon.ico'):
+                return
+            problems.append((message.text, message.location, tab.url))
+
+        tab.on('console', record_console)
         tab.on('pageerror', lambda error: problems.append(str(error)))
         # Chromium cancela candidatos de srcset al cambiar de ancho o página.
         tab.on(
@@ -92,9 +103,10 @@ def run(browser, url, axe_path):
         expect(cards).to_have_count(1)
         expect(status).to_have_text('1 lámina')
         expect(cards.first.get_by_role('heading')).to_have_text(f'3.º {letter}')
+        expect(cards.first.get_by_role('link', name='Ver cómics en Google Drive', exact=False)).to_have_attribute('href', DRIVE_URL)
 
     lightbox = page.get_by_role('dialog')
-    opener = cards.first.get_by_role('link')
+    opener = cards.first.get_by_role('link', name='Ampliar lámina', exact=False)
     opener.focus()
     page.keyboard.press('Enter')
     expect(lightbox).to_be_visible()
@@ -108,7 +120,7 @@ def run(browser, url, axe_path):
     expect(opener).to_be_focused()
 
     filters.get_by_role('button', name='Todos').click()
-    cards.first.get_by_role('link').click()
+    cards.first.get_by_role('link', name='Ampliar lámina', exact=False).click()
     page.keyboard.press('ArrowRight')
     expect(lightbox.get_by_role('heading')).to_have_text('Personajes del grupo 3.º D')
     expect(lightbox.locator('img')).to_have_js_property('complete', True)
@@ -118,9 +130,15 @@ def run(browser, url, axe_path):
     expect(lightbox.get_by_role('heading')).to_have_text('Personajes del grupo 3.º E')
     lightbox.get_by_role('button', name='Cerrar', exact=False).click()
     expect(lightbox).to_be_hidden()
-    expect(cards.first.get_by_role('link')).to_be_focused()
-    page.locator('#comics').get_by_role('link', name='Ver láminas de personajes', exact=False).click()
-    expect(page).to_have_url(url + '#galeria')
+    expect(cards.first.get_by_role('link', name='Ampliar lámina', exact=False)).to_be_focused()
+    drive_link = page.locator('#comics').get_by_role('link', name='Abrir cómics en Google Drive', exact=False)
+    expect(drive_link).to_have_attribute('href', DRIVE_URL)
+    expect(page.get_by_text('Acceso a las historietas pendiente', exact=False)).to_have_count(0)
+    # Verifica la navegación sin depender de un servicio externo en el CI.
+    page.route(DRIVE_URL, lambda route: route.fulfill(body='Carpeta de cómics'))
+    drive_link.click()
+    expect(page).to_have_url(DRIVE_URL)
+    page.go_back()
     assert page.evaluate('getComputedStyle(document.documentElement).scrollBehavior') == 'auto'
     assert page.locator('.gallery-link').first.evaluate('el => getComputedStyle(el).transitionDuration') == '0s'
     audit(page, axe_path)
@@ -149,7 +167,8 @@ def run(browser, url, axe_path):
     fallback.goto(url)
     expect(fallback.get_by_role('navigation').get_by_role('link', name='Galería')).to_be_visible()
     expect(fallback.locator('.gallery-card:visible')).to_have_count(3)
-    fallback.locator('.gallery-link').first.click()
+    expect(fallback.locator('.gallery-link').first).to_have_attribute('href', DRIVE_URL)
+    fallback.locator('.gallery-zoom').first.click()
     expect(fallback).to_have_url(url + 'assets/personajes-3ro-c.png')
     assert not problems, problems
     print('Menú táctil, alternativas sin JavaScript y consola sin errores.')

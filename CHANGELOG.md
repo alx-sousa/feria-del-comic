@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## v1.0.1
+
+- Disponible el acceso a la carpeta de historietas en Google Drive desde la exposición y los tres grupos. La ampliación de láminas conserva su propio control.
+
 ## v1.0.0
 
 - Se separan estructura, estilos y lógica y se rediseña la portada con la paleta del sitio original.

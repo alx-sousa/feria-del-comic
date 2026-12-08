@@ -5,6 +5,7 @@ from urllib.parse import unquote, urlsplit
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
+DRIVE_URL = 'https://drive.google.com/drive/folders/1FUyXyXaRe45DW-03hWCV_Yq970h6uXrg'
 
 
 class SiteParser(HTMLParser):
@@ -13,13 +14,18 @@ class SiteParser(HTMLParser):
         self.ids = Counter()
         self.refs = []
         self.issues = []
+        self.drive_links = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if 'id' in attrs:
             self.ids[attrs['id']] += 1
         for attr in ('href', 'src'):
-            if attr in attrs:
+            if attr not in attrs:
+                continue
+            if tag == 'a' and attr == 'href' and attrs[attr] == DRIVE_URL:
+                self.drive_links += 1
+            else:
                 self.refs.append(attrs[attr])
         if 'srcset' in attrs:
             self.refs.extend(item.strip().split()[0] for item in attrs['srcset'].split(','))
@@ -37,6 +43,8 @@ def check():
     paths = {path.relative_to(ROOT).as_posix() for path in (ROOT / 'assets').rglob('*') if path.is_file()}
     paths.update(path.name for path in ROOT.iterdir() if path.is_file())
     errors = list(parser.issues)
+    if parser.drive_links != 4:
+        errors.append(f'Se esperaban cuatro accesos a Drive, hay {parser.drive_links}.')
     errors.extend(f'ID duplicado: {name}' for name, count in parser.ids.items() if count > 1)
     for ref in parser.refs:
         url = urlsplit(ref)
@@ -48,7 +56,8 @@ def check():
             errors.append(f'Fragmento inexistente: {ref}')
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'{len(parser.refs)} referencias de HTML y {len(parser.ids)} IDs válidos.')
+    print(f'{len(parser.refs)} referencias locales, {parser.drive_links} accesos a Drive '
+          f'y {len(parser.ids)} IDs válidos.')
 
 
 if __name__ == '__main__':

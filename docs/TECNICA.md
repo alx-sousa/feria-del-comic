@@ -6,7 +6,7 @@ El HTML conserva el contenido y los enlaces internos incluso sin JavaScript. El 
 
 - Sintaxis y rutas estáticas con `node --check script.js` y `python tests/check_site.py`.
 - Navegador con `python -m pip install playwright`, `python -m playwright install chromium` y `python tests/check_browser.py`. Opcionalmente, pasa la ruta de un ejecutable con `--browser` y la de axe-core con `--axe`. Las pruebas levantan un servidor local efímero desde una subruta equivalente a la de Pages.
-- Pendiente de contenido: el ZIP aporta láminas de personajes de tres grupos y el cartel. Falta el archivo o enlace verificado a las historietas para ampliar la exposición.
+- La exposición y las tarjetas de 3.º C, 3.º D y 3.º E enlazan a la misma carpeta de Google Drive. El control «Ampliar lámina» conserva el acceso al PNG original y al visor. El CI prueba la navegación a Drive con una respuesta simulada.
 ## Resultado local
 
 | Verificación | Resultado |
