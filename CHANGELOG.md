@@ -2,6 +2,8 @@
 
 ## En preparación
 
+- Se integra Cloudflare Web Analytics para consultar estadísticas agregadas de uso del sitio.
+
 - Se documentan el origen del proyecto, su alcance, los recursos originales y las decisiones de mantenimiento.
 - Se incorporan una guía y prompts para que el docente solicite, revise y apruebe cambios con la herramienta de IA que elija.
 - Se describe la colaboración en GitHub y el procedimiento para publicar, recuperar una versión o evaluar otra dirección o alojamiento.
