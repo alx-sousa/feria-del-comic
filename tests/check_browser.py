@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from check_site import DRIVE_URL
+from check_site import BEACON_URL, DRIVE_URL
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +51,9 @@ def run(browser, url, axe_path):
     problems = []
 
     def observe(tab):
+        # El CI no envía visitas de prueba ni depende de Cloudflare.
+        tab.route(BEACON_URL, lambda route: route.fulfill(content_type='text/javascript', body=''))
+
         def record_console(message):
             if message.type != 'error':
                 return

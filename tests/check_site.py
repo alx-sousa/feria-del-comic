@@ -3,9 +3,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from collections import Counter
+import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVE_URL = 'https://drive.google.com/drive/folders/1FUyXyXaRe45DW-03hWCV_Yq970h6uXrg'
+
+BEACON_URL = 'https://static.cloudflareinsights.com/beacon.min.js'
 
 
 class SiteParser(HTMLParser):
@@ -15,9 +19,24 @@ class SiteParser(HTMLParser):
         self.refs = []
         self.issues = []
         self.drive_links = 0
+        self.beacons = 0
+        self.in_head = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'head':
+            self.in_head = True
+        if tag == 'script' and attrs.get('src') == BEACON_URL:
+            self.beacons += 1
+            try:
+                config = json.loads(attrs.get('data-cf-beacon', ''))
+                token = config.get('token', '') if isinstance(config, dict) else ''
+            except ValueError:
+                token = ''
+            if (not self.in_head or attrs.get('type') != 'module'
+                    or not isinstance(token, str) or not re.fullmatch(r'[0-9a-f]{32}', token)):
+                self.issues.append('Configuración inválida del beacon en head.')
+            return
         if 'id' in attrs:
             self.ids[attrs['id']] += 1
         for attr in ('href', 'src'):
@@ -36,6 +55,10 @@ class SiteParser(HTMLParser):
         if 'style' in attrs or tag == 'style' or (tag == 'script' and 'src' not in attrs):
             self.issues.append(f'CSS o JavaScript dentro de HTML: {self.getpos()}')
 
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+
 
 def check():
     parser = SiteParser()
@@ -43,6 +66,8 @@ def check():
     paths = {path.relative_to(ROOT).as_posix() for path in (ROOT / 'assets').rglob('*') if path.is_file()}
     paths.update(path.name for path in ROOT.iterdir() if path.is_file())
     errors = list(parser.issues)
+    if parser.beacons != 1:
+        errors.append(f'Se esperaba un beacon, hay {parser.beacons}.')
     if parser.drive_links != 4:
         errors.append(f'Se esperaban cuatro accesos a Drive, hay {parser.drive_links}.')
     errors.extend(f'ID duplicado: {name}' for name, count in parser.ids.items() if count > 1)
@@ -57,7 +82,7 @@ def check():
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'{len(parser.refs)} referencias locales, {parser.drive_links} accesos a Drive '
-          f'y {len(parser.ids)} IDs válidos.')
+          f'y {len(parser.ids)} IDs válidos. Beacon único en head.')
 
 
 if __name__ == '__main__':
