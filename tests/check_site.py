@@ -1,4 +1,5 @@
-"""Comprueba rutas locales e identificadores con la biblioteca estándar."""
+"""Comprueba rutas locales, identificadores y analítica con la biblioteca estándar."""
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -6,6 +7,7 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVE_URL = 'https://drive.google.com/drive/folders/1FUyXyXaRe45DW-03hWCV_Yq970h6uXrg'
+CLOUDFLARE_BEACON = 'https://static.cloudflareinsights.com/beacon.min.js'
 
 
 class SiteParser(HTMLParser):
@@ -15,9 +17,13 @@ class SiteParser(HTMLParser):
         self.refs = []
         self.issues = []
         self.drive_links = 0
+        self.analytics_beacons = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'script' and attrs.get('src') == CLOUDFLARE_BEACON:
+            self.analytics_beacons.append(attrs)
+            return
         if 'id' in attrs:
             self.ids[attrs['id']] += 1
         for attr in ('href', 'src'):
@@ -43,6 +49,19 @@ def check():
     paths = {path.relative_to(ROOT).as_posix() for path in (ROOT / 'assets').rglob('*') if path.is_file()}
     paths.update(path.name for path in ROOT.iterdir() if path.is_file())
     errors = list(parser.issues)
+    if len(parser.analytics_beacons) != 1:
+        errors.append(f'Se esperaba un único beacon de Cloudflare, hay {len(parser.analytics_beacons)}.')
+    else:
+        beacon = parser.analytics_beacons[0]
+        if beacon.get('type') != 'module':
+            errors.append('El beacon de Cloudflare debe cargarse como módulo.')
+        try:
+            config = json.loads(beacon.get('data-cf-beacon', ''))
+        except (TypeError, json.JSONDecodeError):
+            errors.append('La configuración data-cf-beacon no contiene JSON válido.')
+        else:
+            if not isinstance(config, dict) or not isinstance(config.get('token'), str) or not config['token'].strip():
+                errors.append('La configuración data-cf-beacon debe incluir un token no vacío.')
     if parser.drive_links != 4:
         errors.append(f'Se esperaban cuatro accesos a Drive, hay {parser.drive_links}.')
     errors.extend(f'ID duplicado: {name}' for name, count in parser.ids.items() if count > 1)
