@@ -27,6 +27,14 @@ class Handler(SimpleHTTPRequestHandler):
             print('HTTP 404:', self.path)
 
 
+def stub_analytics(page):
+    # Evita enviar telemetría desde las pruebas automatizadas.
+    page.route(
+        'https://static.cloudflareinsights.com/beacon.min.js',
+        lambda route: route.fulfill(status=200, content_type='application/javascript', body=''),
+    )
+
+
 def loaded(page):
     for image in page.locator('main img').all():
         if image.is_visible():
@@ -48,6 +56,7 @@ def audit(page, axe_path):
 
 def run(browser, url, axe_path):
     page = browser.new_page(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
+    stub_analytics(page)
     problems = []
 
     def observe(tab):
@@ -75,6 +84,7 @@ def run(browser, url, axe_path):
         page.set_viewport_size({'width': width, 'height': 840})
         response = page.goto(url)
         assert response.ok
+        expect(page.locator('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')).to_have_count(1)
         assert page.evaluate('document.documentElement.scrollWidth === window.innerWidth'), width
         expect(page.get_by_role('heading', level=1)).to_have_text('Feria del Cómic')
         loaded(page)
@@ -145,6 +155,7 @@ def run(browser, url, axe_path):
     print('Galería, cartel, exposición, teclado, foco y movimiento reducido verificados.')
 
     mobile = browser.new_page(viewport=MOBILE, is_mobile=True, has_touch=True, reduced_motion='reduce')
+    stub_analytics(mobile)
     observe(mobile)
     mobile.goto(url)
     menu = mobile.get_by_role('button', name='Menú')
@@ -163,6 +174,7 @@ def run(browser, url, axe_path):
     audit(mobile, axe_path)
 
     fallback = browser.new_page(viewport=MOBILE, java_script_enabled=False)
+    stub_analytics(fallback)
     observe(fallback)
     fallback.goto(url)
     expect(fallback.get_by_role('navigation').get_by_role('link', name='Galería')).to_be_visible()
